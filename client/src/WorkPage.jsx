@@ -1,0 +1,8 @@
+import { useMemo, useState } from 'react';
+import { portfolio } from './content';
+const filters=['All','Health','Hospitality','Dining','Technical work','E-shop'];
+export default function WorkPage(){
+ const[active,setActive]=useState('All');
+ const projects=useMemo(()=>active==='All'?portfolio.projects:portfolio.projects.filter(p=>p.filter===active),[active]);
+ return <main className="work-page wrap"><section className="work-page-heading"><p className="eyebrow">Portfolio / Selected work</p><h1>Work<span className="period">.</span><br/><em>Web design with a story behind every project.</em></h1><p className="lead">{portfolio.portfolioIntro}</p></section><p className="work-page-intro">{portfolio.portfolioSubIntro}</p><div className="work-filter" role="group" aria-label="Filter projects by category">{filters.map(f=><button key={f} className={active===f?'filter-chip active':'filter-chip'} onClick={()=>setActive(f)} aria-pressed={active===f}>{f}</button>)}</div><section className="work-gallery" aria-live="polite">{projects.map((p,i)=><a className="gallery-card" href={p.url} key={p.title} target="_blank" rel="noreferrer" style={{animationDelay:(i*50)+'ms'}}><div className="gallery-image"><img src={p.image} alt={p.title+' project preview'}/><span>↗</span></div><div className="gallery-meta">{p.category}</div><h2>{p.title}</h2></a>)}</section><section className="work-bottom"><p className="eyebrow">Have a project in mind?</p><h2>It starts with a conversation<span className="period">.</span></h2><a className="text-link" href={'mailto:'+portfolio.email}>Let's talk <span>↗</span></a></section></main>;
+}
